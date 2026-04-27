@@ -1,0 +1,61 @@
+﻿
+
+    <div class="form-container">
+
+        <h2 class="abc">Add New Actor</h2>
+
+       <form method="post" enctype="multipart/form-data">
+
+            <!-- Name -->
+            <div class="form-group">
+                <label>Actor Name</label>
+                <input type="text" placeholder="Enter actor name" name="Name">
+            </div>
+
+            <!-- Image -->
+            <div class="form-group">
+                <label>Image</label>
+                <input type="file" name="img">
+            </div>
+
+            <!-- Bio -->
+            <div class="form-group">
+                <label>Bio</label>
+            <textarea placeholder="Write short bio..." name="Bio"></textarea>
+            </div>
+
+            <!-- Birth Date -->
+        <div class="form-group" >
+                <label>Birth Date</label>
+            <input type="date" name="BirthDate">
+            </div>
+
+            <!-- Country -->
+            <div class="form-group">
+                <label>Country</label>
+            <input type="text" placeholder="Enter country" name="Country">
+            </div>
+
+            <!-- Rating -->
+            <div class="form-group">
+                <label>Rating</label>
+            <input type="number" min="0" max="5" step="1" placeholder="Enter Rating" name="Rating">
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            <a href="/Actor/Index" class="btn-cancel">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+                @* <button type="reset" class="btn-cancel">
+                    <i class="fas fa-times"></i> Cancel
+                </button> *@
+            </div>
+
+        </form>
+
+    </div>
+

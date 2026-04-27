@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Category>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="page-header">
+            <h2>🎭 Categories</h2>
+        <a href="/Category/Create/" class="btn-add"><i class="fas fa-plus"></i> Add Category</a>
+        </div>
+
+        <!-- Grid -->
+        <div class="categories-grid">
+        @foreach (var item in Model)
+        {
+            <div class="category-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>@item.Name</h3>
+                </div>
+                <div class="card-body">
+                    <div class="movies-count">
+                        <i class="fas fa-film"></i>
+                        Movies: <span>8</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <a href="/Category/update/@item.Id" class="btn edit"><i class="fas fa-pen"></i> Edit</a>
+                    <a href="/Category/delete/@item.Id" class="btn delete"><i class="fas fa-trash"></i> Delete</a>
+                </div>
+            </div>
+
+
+        }
+
+
+        </div>
+    </div>
+
+    

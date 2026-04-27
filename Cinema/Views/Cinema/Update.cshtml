@@ -1,0 +1,88 @@
+﻿@model Cinemaa
+
+<div class="container">
+    <div class="page-header">
+        <h2>🎬 Update Cinema</h2>
+        <a href="/Cinema/Index" class="btn-add">
+            <i class="fas fa-list"></i> Back to List
+        </a>
+    </div>
+
+    <div class="create-card">
+        <form  method="post" enctype="multipart/form-data">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input name="Name" class="form-control" placeholder="Cinema name..." value="@Model.Name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input name="PhoneNumber" class="form-control" placeholder="Phone..." value="@Model.PhoneNumber" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Address</label>
+                    <input name="Address" class="form-control" placeholder="Address..." value="@Model.Address" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Screens Count</label>
+                    <input name="ScreensCount" type="number" class="form-control" placeholder="0" value="@Model.ScreensCount" />
+                    <span asp-validation-for="ScreensCount" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Rating</label>
+                    <input name="Rating" value="@Model.Rating" type="number" step="0.1" min="0" max="5" class="form-control" placeholder="0.0 - 5.0" />
+                    <span asp-validation-for="Rating" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Created At</label>
+                    <input name="CreatedAt" value="@Model.CreatedAt.ToString("yyyy-MM-dd")" type="date" class="form-control" />
+                    <span asp-validation-for="CreatedAt" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label>Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Description..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Current Image</label>
+
+                    @if (!string.IsNullOrEmpty(Model.Img))
+                    {
+                        <img src="~/img/@Model.Img" width="120" />
+                    }
+
+                    <label>Change Image</label>
+                    <input type="file" name="img">
+                </div>
+                <div class="form-group" style="display:flex; align-items:center; gap:10px; padding-top:28px;">
+                    <input asp-for="IsActive" type="checkbox" id="isActive" style="width:18px;height:18px;" />
+                    <label for="isActive" style="margin:0; font-size:15px;">Is Active</label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-add">
+                    <i class="fas fa-plus"></i> Update
+                </button>
+                <a href="/Cinema/Index" class="btn-cancel">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+                 

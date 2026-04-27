@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Cinemaa>
+
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h2>🎬 Cinemas</h2>
+            <a href="/cinema/create" class="btn-add"><i class="fas fa-plus"></i> Add Cinema</a>
+        </div>
+
+        <div class="slide-track">
+            @foreach(var item in Model)
+            {
+                <div class="cinema-card">
+                    <div class="cinema-img">
+                        <img src="~/img/@item.Img" alt="Cinema">
+                    </div>
+                    <div class="cinema-right">
+                        <div class="cinema-info">
+                            <p name="">@item.Name</p>
+                            <p>@item.PhoneNumber</p>
+                            <h3>@item.Address</h3>
+                            <p>@item.CreatedAt</p>
+                            <p>@item.Description</p>
+                            <p>@item.IsActive</p>
+                        </div>
+                        <div class="cinema-bottom">
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="cinema-actions">
+                                <a href="/cinema/update/@item.Id" class="btn edit"><i class="fas fa-pen"></i></a>
+                                <a href="/cinema/delete/@item.Id" class="btn delete"><i class="fas fa-trash"></i></a>
+                                <a href="#" class="btn details"><i class="fas fa-info"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+
+            
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinema</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <i class="fas fa-film"></i>
+            <span>Cinema</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/Home/Index" class="nav-item">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+
+            <a href="/Movie/Index" class="nav-item">
+                <i class="fas fa-clapperboard"></i> Movies
+            </a>
+
+            <a href="/Category/Index" class="nav-item">
+                <i class="fas fa-list"></i> Categories
+            </a>
+
+            <a href="/Cinema/Index" class="nav-item">
+                <i class="fas fa-building"></i> Cinemas
+            </a>
+
+            <a href="/Actor/Index" class="nav-item">
+                <i class="fas fa-user"></i> Actors
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <span>Admin User</span>
+                <small>Super Admin</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

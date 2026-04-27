@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Actor> 
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2>🎬 Actors</h2>
+
+        <div class="actions">
+            <form method="get" action="/Actor/Index" class="search-form" >
+
+                <input type="text"
+                       name="query"
+                       placeholder="Search actors..."
+                       value="" />
+
+                <button type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+
+            </form>
+            <a href="/Actor/create/" class="btn-add">
+                <i class="fas fa-plus"></i> Add Actor
+            </a>
+        </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="actors-grid">
+
+        @foreach (var item in Model)
+        {
+            <div class="actor-card">
+
+                <!-- Image -->
+                <div class="actor-img">
+                    <img src="~/img/@item.Img" alt="Actor">
+                </div>
+
+                <!-- Info -->
+                <div class="actor-info">
+                    <h3>@item.Name</h3>
+                    <h3>@(DateTime.Now.Year - item.BirthDate.Year)</h3>
+                    <h3>@item.Country</h3>
+
+                    <!-- Rating -->
+                    
+                </div>
+                
+                <div class="rating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= item.Rating)
+                        {
+                            <i class="fas fa-star"></i>
+                        }
+                        else
+                        {
+                            <i class="far fa-star"></i>
+                        }
+                    }
+                </div>
+                <!-- Actions -->
+                <div class="actor-actions">
+                    <a href="/actor/update/@item.Id" class="btn edit"><i class="fas fa-pen"></i></a>
+                    <a href="/actor/delete/@item.Id" class="btn delete"><i class="fas fa-trash"></i></a>
+                    <a href="#" class="btn details"><i class="fas fa-info"></i></a>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>
