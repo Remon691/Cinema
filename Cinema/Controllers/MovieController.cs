@@ -79,7 +79,7 @@ namespace Cinema.Controllers
             return View(value);
         }
         [HttpPost]
-        public IActionResult Update(Movie movies, IFormFile img)
+        public IActionResult Update(Movie movies, IFormFile img, List<IFormFile> subImgs)
         {
             var existingActor = _context.Movies.FirstOrDefault(a => a.Id == movies.Id);
 

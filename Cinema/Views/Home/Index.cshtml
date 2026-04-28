@@ -1,86 +1,106 @@
-﻿
-        <!-- Main Content -->
-        <main class="main">
+﻿@model Cinema.ViewModel.ActorWithCategoryWithMovieWithCinemaVM
 
-            <!-- Header -->
-            <div class="header">
-                <h1>Dashboard Overview</h1>
-                <p>Welcome back! Here is what’s happening today.</p>
+<!-- Main Content -->
+<main class="main">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back! Here is what’s happening today.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <!-- Movies -->
+        <div class="card">
+            <div class="icon movies">
+                <i class="fas fa-film"></i>
             </div>
-
-            <!-- Cards -->
-            <div class="cards">
-
-                <div class="card">
-                    <div class="icon movies">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <div class="info">
-                        <h3>Movies</h3>
-                        <p>120</p>
-                        <span>+12% this month</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="icon actors">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <div class="info">
-                        <h3>Actors</h3>
-                        <p>45</p>
-                        <span>+5 new</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="icon categories">
-                        <i class="fas fa-list"></i>
-                    </div>
-                    <div class="info">
-                        <h3>Categories</h3>
-                        <p>10</p>
-                        <span>Stable</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="icon cinemas">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <div class="info">
-                        <h3>Cinemas</h3>
-                        <p>8</p>
-                        <span>+2 new branches</span>
-                    </div>
-                </div>
-
+            <div class="info">
+                <h3>Movies</h3>
+                <p>@Model.MoviesCount</p>
+                <span>Total Movies</span>
             </div>
+        </div>
 
-            <!-- Extra Section -->
-            <div class="extra">
-
-                <div class="box">
-                    <h3>Latest Movies</h3>
-                    <ul>
-                        <li>Avengers: End Game</li>
-                        <li>John Wick 4</li>
-                        <li>Fast X</li>
-                    </ul>
-                </div>
-
-                <div class="box">
-                    <h3>Top Actors</h3>
-                    <ul>
-                        <li>Tom Cruise</li>
-                        <li>Robert Downey Jr</li>
-                        <li>Keanu Reeves</li>
-                    </ul>
-                </div>
-
+        <!-- Actors -->
+        <div class="card">
+            <div class="icon actors">
+                <i class="fas fa-user"></i>
             </div>
+            <div class="info">
+                <h3>Actors</h3>
+                <p>@Model.ActorsCount</p>
+                <span>Total Actors</span>
+            </div>
+        </div>
 
-        </main>
+        <!-- Categories -->
+        <div class="card">
+            <div class="icon categories">
+                <i class="fas fa-list"></i>
+            </div>
+            <div class="info">
+                <h3>Categories</h3>
+                <p>@Model.CategoriesCount</p>
+                <span>Total Categories</span>
+            </div>
+        </div>
+
+        <!-- Cinemas -->
+        <div class="card">
+            <div class="icon cinemas">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="info">
+                <h3>Cinemas</h3>
+                <p>@Model.CinemasCount</p>
+                <span>Total Cinemas</span>
+            </div>
+        </div>
 
     </div>
 
+    <!-- Extra Section -->
+    <div class="extra">
+
+        <!-- Latest Movies -->
+        <div class="box">
+            <h3>Latest Movies</h3>
+            <ul>
+                @if (Model.Movies != null && Model.Movies.Any())
+                {
+                    foreach (var movie in Model.Movies.Take(3))
+                    {
+                        <li>@movie.Name</li>
+                    }
+                }
+                else
+                {
+                    <li>No movies available</li>
+                }
+            </ul>
+        </div>
+
+        <!-- Top Actors -->
+        <div class="box">
+            <h3>Top Actors</h3>
+            <ul>
+                @if (Model.Actors != null && Model.Actors.Any())
+                {
+                    foreach (var actor in Model.Actors.Take(3))
+                    {
+                        <li>@actor.Name</li>
+                    }
+                }
+                else
+                {
+                    <li>No actors available</li>
+                }
+            </ul>
+        </div>
+
+    </div>
+
+</main>
