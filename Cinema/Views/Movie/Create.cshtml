@@ -1,0 +1,111 @@
+﻿@model Movie
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<div class="container">
+    <div class="page-header">
+        <h2>🎬 Add Movie</h2>
+        <a href="/Movie/Index" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="create-card">
+        <form  method="post" enctype="multipart/form-data">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Movie name..." />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label>Description</label>
+                <textarea asp-for="Des" class="form-control" rows="3" placeholder="Movie description..."></textarea>
+                <span asp-validation-for="Des" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select asp-for="CategoryId" class="form-control"
+                            asp-items="@(ViewBag.Categories as SelectList)">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Cinema</label>
+                    <select asp-for="CinemaId" class="form-control"
+                            asp-items="@(ViewBag.Cinemas as SelectList)">
+                        <option value="">-- Select Cinema --</option>
+                    </select>
+                    <span asp-validation-for="CinemaId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input asp-for="DateTime" type="date" class="form-control" />
+                    <span asp-validation-for="DateTime" class="text-danger"></span>
+                </div>
+                <div class="form-group center">
+                    <label>Status</label>
+                    <div class="toggle-wrap">
+                        <input asp-for="Status" type="checkbox" id="status" class="toggle-input" />
+                        <label for="status" class="toggle-label">
+                            <span class="toggle-on">Active</span>
+                            <span class="toggle-off">Inactive</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Main Image</label>
+                    <input name="img" type="file" class="form-control" accept="image/*"
+                           onchange="previewMain(event)" />
+                    <span asp-validation-for="MainImg" class="text-danger"></span>
+                    <img id="mainPreview" class="img-preview" src="#" alt="Preview" style="display:none;" />
+                </div>
+                <div class="form-group">
+                    <label>Sub Images</label>
+                    <input name="subImgs" type="file" class="form-control" accept="image/*"
+                           multiple onchange="previewSubs(event)" />
+                    <div id="subPreviews" class="sub-previews"></div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-add">
+                    <i class="fas fa-plus"></i> Create
+                </button>
+                <a href="/Movie/Index" class="btn-cancel">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+
+<script>
+    // Main image preview
+    function previewMain(event) {
+        const img = document.getElementById('mainPreview');
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.style.display = 'block';
+    }
+
+    // Sub images preview
+    function previewSubs(event
