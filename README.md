@@ -1,88 +1,118 @@
-# 🎬 Cinema Management System
+<div align="center">
 
-A modern Cinema Management System built with **ASP.NET Core MVC** following **Clean Architecture principles**, **Repository Pattern**, and **Entity Framework Core**.
+# 🎬 CineBook
 
-The system enables administrators to manage movies, cinemas, actors, categories, and showtimes, while customers can browse movies, reserve seats, and manage their bookings through an intuitive interface.
+### Modern Cinema Booking System built with ASP.NET Core MVC
+
+A complete movie ticket booking platform featuring role-based authentication, seat reservation, dashboard management, and responsive UI.
+
+<img src="Screenshots/Home.png" width="100%"/>
+
+<br>
+
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-8.0-512BD4?style=for-the-badge&logo=.net)
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver)
+![Entity Framework Core](https://img.shields.io/badge/EF_Core-512BD4?style=for-the-badge)
+![Identity](https://img.shields.io/badge/Identity-Authentication-blue?style=for-the-badge)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap)
+
+</div>
 
 ---
 
-## ✨ Features
+# 📌 Overview
 
-### Admin Panel
+CineBook is a complete Cinema Booking System developed using **ASP.NET Core MVC** following clean architecture principles.
 
-- Movie Management (CRUD)
-- Actor Management (CRUD)
-- Cinema Management (CRUD)
-- Category Management (CRUD)
-- Movie Session Management
-- Seat Management
-- Booking Management
+The application allows customers to browse movies, reserve seats, manage bookings, while administrators can manage the entire cinema system through a dedicated dashboard.
 
-### Customer
+---
 
+# ✨ Features
+
+## 👥 Customer
+
+- Register & Login
+- Email Confirmation
+- Forgot Password
+- Reset Password
 - Browse Movies
-- Movie Details
-- Search Movies
-- Seat Reservation
-- Booking Confirmation
-- User Registration & Login
+- Browse Cinemas
+- Browse Movie Sessions
+- Book Available Seats
+- View My Bookings
+- Profile Management
 
 ---
 
-## 🛠️ Technologies
+## 🔐 Authentication
 
-| Technology | Usage |
-|------------|-------|
-| ASP.NET Core MVC | Web Framework |
-| Entity Framework Core | ORM |
-| SQL Server | Database |
-| ASP.NET Core Identity | Authentication & Authorization |
-| LINQ | Data Querying |
-| Repository Pattern | Data Access |
-| Dependency Injection | Service Management |
-| Bootstrap | UI |
-| HTML5 / CSS3 / JavaScript | Front-End |
+- ASP.NET Core Identity
+- Email Confirmation
+- Password Reset
+- Remember Me
+- Role Based Authorization
+- Access Denied Page
 
 ---
 
-## 🏗️ Architecture
+## 👨‍💼 Admin Dashboard
 
-The project follows a layered architecture to ensure maintainability and separation of concerns.
-
-```
-Presentation Layer
-       │
-Controllers
-       │
-Repository Pattern
-       │
-Entity Framework Core
-       │
-SQL Server
-```
-
-### Design Principles
-
-- Separation of Concerns
-- Repository Pattern
-- Dependency Injection
-- Entity Framework Code First
-- ASP.NET Identity
-- SOLID Principles
+- Dashboard
+- Categories CRUD
+- Movies CRUD
+- Actors CRUD
+- Cinemas CRUD
+- Movie Sessions CRUD
+- Manage Users
+- Authorization
 
 ---
 
-## 📂 Project Structure
+## 🎟 Booking System
+
+- Real-time Seat Selection
+- Reserved Seat Detection
+- Prevent Double Booking
+- Movie Session Selection
+- Booking History
+
+---
+
+# 🛠 Technologies
+
+| Technology | Used |
+|------------|------|
+| ASP.NET Core MVC | ✅ |
+| Entity Framework Core | ✅ |
+| SQL Server | ✅ |
+| ASP.NET Identity | ✅ |
+| LINQ | ✅ |
+| Repository Pattern | ✅ |
+| Dependency Injection | ✅ |
+| Bootstrap | ✅ |
+| HTML5 | ✅ |
+| CSS3 | ✅ |
+| JavaScript | ✅ |
+
+---
+
+# 📂 Project Structure
 
 ```
 Cinema
 │
+├── Areas
+│   ├── Admin
+│   └── Customer
+│
 ├── Controllers
 ├── Models
 ├── ViewModels
-├── Repository
+├── Services
+├── Repositories
 ├── Data
-├── Areas
 ├── Views
 ├── wwwroot
 └── Program.cs
@@ -90,73 +120,92 @@ Cinema
 
 ---
 
-## 🔐 Authentication
+# 🗄 Database
 
-- User Registration
-- User Login
-- Role-Based Authorization
-- ASP.NET Core Identity
+Main Entities
 
----
-
-## 🗄️ Database
-
-The application uses **Entity Framework Core Code First** with SQL Server.
-
-Main entities include:
-
+- Users
 - Movies
 - Actors
 - Categories
 - Cinemas
-- MovieSessions
+- Movie Sessions
 - Seats
 - Bookings
-- Users
 
 ---
 
-## 📸 Screenshots
+# 📸 Screenshots
 
-### Home Page
+## Home
 
-> Add Screenshot
-
-### Movies
-
-> Add Screenshot
-
-### Booking
-
-> Add Screenshot
-
-### Admin Dashboard
-
-> Add Screenshot
+<img src="Screenshots/Home.png"/>
 
 ---
 
-## 🚀 Getting Started
+## Login
 
-### Clone Repository
+<img src="Screenshots/Login.png"/>
+
+---
+
+## Seat Booking
+
+<img src="Screenshots/Booking.png"/>
+
+---
+
+## Admin Dashboard
+
+<img src="Screenshots/Dashboard.png"/>
+
+---
+
+## Categories
+
+<img src="Screenshots/Categories.png"/>
+
+---
+
+## Add Category
+
+<img src="Screenshots/AddCategory.png"/>
+
+---
+
+## Movie Sessions
+
+<img src="Screenshots/MovieSessions.png"/>
+
+---
+
+# 🚀 Getting Started
+
+## Clone Repository
 
 ```bash
-git clone https://github.com/Remon691/Cinema.git
+git clone https://github.com/YourUsername/CineBook.git
 ```
 
-### Restore Packages
+## Open Project
+
+```bash
+cd CineBook
+```
+
+## Restore Packages
 
 ```bash
 dotnet restore
 ```
 
-### Apply Migrations
+## Update Database
 
 ```bash
 Update-Database
 ```
 
-### Run
+## Run
 
 ```bash
 dotnet run
@@ -164,31 +213,52 @@ dotnet run
 
 ---
 
-## 📈 Future Improvements
+# 🔑 Default Admin
 
-- Online Payment Integration
-- Email Confirmation
-- QR Code Tickets
-- Movie Rating System
-- Reviews
-- Dashboard Analytics
-- Online Ticket Download
-- Stripe Payment Integration
+You can create an admin account using the Seeder or update the roles manually.
 
 ---
 
-## 👨‍💻 About Me
+# 🎯 Learning Objectives
+
+This project demonstrates:
+
+- ASP.NET Core MVC
+- Authentication & Authorization
+- Repository Pattern
+- Entity Framework Core
+- SQL Server
+- Dependency Injection
+- Role Management
+- CRUD Operations
+- Responsive UI
+- Clean Project Structure
+
+---
+
+# 📈 Future Improvements
+
+- Online Payment Integration
+- Movie Reviews
+- Notifications
+- Search & Filtering
+- QR Ticket
+- Reports
+- Dashboard Analytics
+
+---
+
+# 👨‍💻 Author
 
 **Remon Samy**
 
-Backend Developer (.NET)
-
-GitHub:
-https://github.com/Remon691
-
-LinkedIn:
-(Add Your LinkedIn)
+- [LinkedIn](https://www.linkedin.com/in/remon-samy-2044711b7/)
+- [GitHub](https://github.com/Remon691/)
 
 ---
 
-⭐ If you found this project useful, don't forget to give it a star.
+<div align="center">
+
+### ⭐ If you like this project, don't forget to star the repository.
+
+</div>
